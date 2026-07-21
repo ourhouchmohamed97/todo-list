@@ -1,0 +1,453 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap");
+
+:root {
+    --bg: #eef0f5;
+    --panel-bg: #ffffff;
+    --sidebar-bg: #1b1e27;
+    --sidebar-bg-raised: #262a35;
+    --accent: #4c6ef5;
+    --accent-dark: #3b5bdb;
+    --text: #1b1d23;
+    --text-muted: #6b7280;
+    --border: #e3e5ec;
+    --low: #2f9e44;
+    --medium: #f08c00;
+    --high: #e03131;
+    --radius: 10px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", Arial, Helvetica, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+
+/* App shell */
+
+#app {
+    display: grid;
+    grid-template-columns: 264px 1fr;
+    min-height: 100vh;
+}
+
+.sidebar {
+    background: var(--sidebar-bg);
+    color: #fff;
+    padding: 1.75rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.app-title {
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: -0.01em;
+    margin-bottom: 2rem;
+}
+
+.app-title span {
+    color: var(--accent);
+}
+
+.project-list {
+    list-style: none;
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.project-item {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem 0.6rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.project-item:hover {
+    background: var(--sidebar-bg-raised);
+}
+
+.project-item.active {
+    background: var(--accent);
+}
+
+.project-badge {
+    flex-shrink: 0;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    background: hsl(var(--badge-hue) 70% 45% / 0.9);
+    color: #fff;
+}
+
+.project-item.active .project-badge {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.project-name {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.92rem;
+    font-weight: 500;
+}
+
+.project-count {
+    font-size: 0.72rem;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 0.1rem 0.45rem;
+    border-radius: 10px;
+}
+
+.project-item.active .project-count {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.project-delete-btn {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 1.1rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.project-delete-btn:hover {
+    color: #fff;
+}
+
+.add-project-btn {
+    margin-top: 1.25rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: 8px;
+    background: var(--sidebar-bg-raised);
+    color: rgba(255, 255, 255, 0.85);
+    text-align: left;
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: background 0.15s ease;
+}
+
+.add-project-btn:hover {
+    background: #323744;
+}
+
+/* Todos panel — centered content column */
+
+.todos-panel {
+    padding: 3rem 2rem 4rem;
+    width: 100%;
+    max-width: 720px;
+    margin-inline: auto;
+}
+
+.todos-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.75rem;
+}
+
+.todos-header h2 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.add-todo-btn {
+    background: var(--accent);
+    color: #fff;
+    padding: 0.55rem 1.1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.add-todo-btn:hover {
+    background: var(--accent-dark);
+}
+
+.add-todo-btn:active {
+    transform: scale(0.97);
+}
+
+.add-todo-btn:disabled {
+    background: #c7cad3;
+    cursor: not-allowed;
+}
+
+.empty-state {
+    color: var(--text-muted);
+    background: var(--panel-bg);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+.todo-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.todo-item {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    background: var(--panel-bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid #cfd3dd;
+    border-radius: var(--radius);
+    padding: 0.85rem 1.1rem;
+    box-shadow: 0 1px 2px rgba(16, 18, 26, 0.04);
+    transition: box-shadow 0.15s ease, transform 0.1s ease;
+}
+
+.todo-item:hover {
+    box-shadow: 0 4px 12px rgba(16, 18, 26, 0.08);
+}
+
+.todo-item.priority-low {
+    border-left-color: var(--low);
+}
+
+.todo-item.priority-medium {
+    border-left-color: var(--medium);
+}
+
+.todo-item.priority-high {
+    border-left-color: var(--high);
+}
+
+.todo-item.complete {
+    opacity: 0.6;
+}
+
+.todo-item.complete .todo-title {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+.todo-item.overdue .todo-due {
+    color: var(--high);
+    font-weight: 600;
+}
+
+.todo-checkbox {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    accent-color: var(--accent);
+}
+
+.todo-main {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.todo-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 500;
+}
+
+.todo-due {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.todo-delete-btn {
+    color: #c7cad3;
+    font-size: 1.2rem;
+    line-height: 1;
+    padding: 0 0.2rem;
+    transition: color 0.15s ease;
+}
+
+.todo-delete-btn:hover {
+    color: var(--high);
+}
+
+/* Modal */
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(16, 18, 26, 0.45);
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 1rem;
+}
+
+#modal-root.open .modal-overlay {
+    display: flex;
+}
+
+.modal-box {
+    background: var(--panel-bg);
+    border-radius: 14px;
+    padding: 1.75rem;
+    width: 100%;
+    max-width: 440px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 50px rgba(16, 18, 26, 0.25);
+}
+
+.todo-form h2,
+.project-form h2 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.todo-form label,
+.project-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-bottom: 1rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+
+.todo-form input,
+.todo-form textarea,
+.todo-form select,
+.project-form input {
+    padding: 0.55rem 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    resize: vertical;
+    color: var(--text);
+    transition: border-color 0.15s ease;
+}
+
+.todo-form input:focus,
+.todo-form textarea:focus,
+.todo-form select:focus,
+.project-form input:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.form-row label {
+    flex: 1;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+}
+
+.btn-cancel {
+    padding: 0.55rem 1.1rem;
+    border-radius: 8px;
+    background: #f1f2f6;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: background 0.15s ease;
+}
+
+.btn-cancel:hover {
+    background: #e5e7ee;
+}
+
+.btn-save {
+    padding: 0.55rem 1.1rem;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background 0.15s ease;
+}
+
+.btn-save:hover {
+    background: var(--accent-dark);
+}
+
+/* Responsive */
+
+@media (max-width: 720px) {
+    #app {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        flex-direction: row;
+        align-items: center;
+        overflow-x: auto;
+        padding: 1rem;
+    }
+
+    .app-title {
+        margin-bottom: 0;
+        margin-right: 1rem;
+        flex-shrink: 0;
+    }
+
+    .project-list {
+        flex-direction: row;
+    }
+
+    .todos-panel {
+        padding: 2rem 1.25rem 3rem;
+    }
+}
