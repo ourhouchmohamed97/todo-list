@@ -6,7 +6,6 @@ This project was completed as part of **The Odin Project** JavaScript curriculum
 
 ---
 
-
 ## Live Demo
 
 👉 **[View the project here](https://ourhouchmohamed97.github.io/todo-list/)**
